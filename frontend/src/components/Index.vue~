@@ -1,0 +1,73 @@
+<template>
+  <div class="container">
+    <div class="content">
+      <h1 class="title">CodeNameX</h1>
+      <n-input
+        v-model:value="searchText"
+        placeholder="请输入内容..."
+        size="large"
+        class="input"
+        round
+        @keyup.enter="handleSearch"
+      >
+        <template #suffix>
+          <n-icon @click="handleSearch" class="search-icon">
+            <Search />
+          </n-icon>
+        </template>
+      </n-input>
+    </div>
+  </div>
+</template>
+
+<script setup>
+
+defineOptions({
+  name: 'IndexPage'
+})
+import { defineOptions,ref } from 'vue'
+import { NInput, NIcon } from 'naive-ui'
+import { Search } from '@vicons/ionicons5'
+
+const searchText = ref('')
+
+const handleSearch = () => {
+  console.log(searchText.value)
+}
+</script>
+
+
+<style scoped>
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.title {
+  font-size: 7rem;
+  color: #272343;
+  text-align: center;
+  user-select: none; /* 添加此行以禁止文本选中 */
+}
+
+.input {
+  width: 650px;
+  height: 50px;
+  border-radius: 9999px; /* 椭圆形输入框 */
+}
+/* 修改鼠标悬停时的边框颜色 */
+:deep(.n-input:hover) {
+  border-color: #d3d3d3 !important; /* 浅灰色 */
+}
+
+.btn {
+  padding: 0 24px;
+}
+
+/* 给图标加个鼠标指针效果 */
+.search-icon {
+  cursor: pointer;
+}
+</style>

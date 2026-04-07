@@ -1,0 +1,45 @@
+{
+  "RootName": "DataModels",
+  "CTVER": "43543336",
+  "TableCount": 1,
+  "Count": 1,
+  "items": [{
+    "ID": 1,
+    "Name": "CodeNameX",
+    "CreateDate": "2025/5/28 14:54:37",
+    "OrderNo": 1,
+    "CustomAttr1": "DVS:8.00,-814.00,1.00,0,",
+    "Tables": {
+      "Count": 1,
+      "items": [{
+        "ID": 1,
+        "Name": "Chinese_English_Library",
+        "Caption": "中英词典",
+        "CreateDate": "2025/5/28 14:54:53",
+        "OrderNo": 1,
+        "GraphDesc": "Left=394.00\r\nTop=308.00",
+        "MetaFields": {
+          "Count": 2,
+          "items": [
+            {
+              "ID": 1,
+              "Name": "Chinese_Name",
+              "OrderNo": 1,
+              "DisplayName": "中文名",
+              "DataType": 1,
+              "DataLength": 40
+            },
+            {
+              "ID": 2,
+              "Name": "English_Name",
+              "OrderNo": 2,
+              "DisplayName": "英文名",
+              "DataType": 1,
+              "DataLength": 40
+            }
+          ]
+        }
+      }]
+    }
+  }]
+}

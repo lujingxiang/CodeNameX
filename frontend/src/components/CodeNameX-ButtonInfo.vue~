@@ -1,0 +1,29 @@
+
+<template>
+  <footer class="footer">
+    <div class="line"></div>
+    <p>累计访问量：xxxx次</p>
+    <p>一键将中文转为清晰易用的英文变量名 &nbsp;&nbsp;&nbsp;©2025 [你的站点名] 版权所有</p>
+  </footer>
+</template>
+
+<script setup>
+
+</script>
+
+<style scoped>
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #2a2a2a;
+  margin-top: 20px;
+  line-height: 1.4;
+}
+
+.line {
+  width: 100%;
+  height: 1px;
+  background-color: #e0e0e0;
+  margin-bottom: 16px;
+}
+</style>
