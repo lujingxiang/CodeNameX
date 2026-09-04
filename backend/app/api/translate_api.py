@@ -1,17 +1,22 @@
 from flask import Blueprint, request, jsonify
-from ..logic.translator import translate_mymemory,format_variable_names  # 注意是logic.routes，不是app.logic了！
+from ..logic.translator import TranslationError, translate_text, format_variable_names
 
 
 translator_bp = Blueprint('translator', __name__)
 
 @translator_bp.route('/translate', methods=['POST'])
 def translate():
-    data = request.json
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'error': 'Expected a JSON object'}), 400
     text = data.get('text', '')
-    if not text:
+    if not isinstance(text, str) or not text.strip():
         return jsonify({'error': 'No text provided'}), 400
 
-    translated = translate_mymemory(text)
+    try:
+        translated = translate_text(text.strip())
+    except TranslationError as exc:
+        return jsonify({'error': str(exc)}), 502
     processor = format_variable_names(translated)
     return jsonify({
         'translated_text': translated,

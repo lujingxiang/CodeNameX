@@ -45,8 +45,8 @@ export default {
       // 应该在函数内部用 async 函数来处理
       const fetchVisitCount = async () => {
         try {
-          await axios.post('http://192.168.2.16:5000/api/visit-count')
-          const res = await axios.get('http://192.168.2.16:5000/api/visit-count')
+          await axios.post('/api/visit-count')
+          const res = await axios.get('/api/visit-count')
           visitCount.value = res.data.count
         } catch (error) {
           console.error('访问统计失败', error)
@@ -102,4 +102,3 @@ body {
   transition: background-color 0.5s ease, color 0.5s ease;
 }
 </style>
-

@@ -21,11 +21,13 @@ function addHistory(result) {
 
   // 存入 localStorage
   localStorage.setItem(HISTORY_KEY, JSON.stringify(history))
+  window.dispatchEvent(new Event('codenamex-history-changed'))
 }
 
 // 清空记录
 function clearHistory() {
   localStorage.removeItem(HISTORY_KEY)
+  window.dispatchEvent(new Event('codenamex-history-changed'))
 }
 
 export { getHistory, addHistory, clearHistory }

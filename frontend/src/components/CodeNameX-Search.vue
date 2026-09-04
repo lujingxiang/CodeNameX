@@ -112,7 +112,7 @@ const handleSearch = async () => {
     showPopup.value = true;    // 显示弹窗
   }
    try {
-    axios.post('http://192.168.2.16:5000/api/translate', {
+    axios.post('/api/translate', {
       text: searchText.value
     }).then((response) =>{
       console.log(response.data.variable_formats);

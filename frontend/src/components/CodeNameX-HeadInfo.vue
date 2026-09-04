@@ -3,28 +3,17 @@
 
      <n-space class="HeadInfo" style="margin-top: 0px">
      <!--请作者喝咖啡-->
-      <a @click="showPaymentModal = true" style="color: #d9376e; cursor: pointer">
-        请作者喝咖啡☕
-      </a>
-       <!--主题变换-->
-      <n-switch
-        v-model:value="active"
-        size="large"
-        @click="ChangeTheme"
-        :rail-style="() => ({
-        backgroundColor: active ? '#272343' : '#fffffe' ,
-        border: '2px solid #ff8e3c', // 固定为红色边框
-        boxShadow: '0 0 10px #d9376e'
-        })"
-    >
-       <template #icon>
-      {{ active ? '🌚' : '🌞' }}
-    </template>
-    </n-switch>
+      <button type="button" class="header-action" @click="showPaymentModal = true">
+        <CafeOutline aria-hidden="true" />
+        <span>请作者喝咖啡</span>
+      </button>
+      <!--主题变换-->
+      <button type="button" class="header-action theme-action" :aria-label="isDark ? '切换为亮色主题' : '切换为暗色主题'" :aria-pressed="isDark" @click="ChangeTheme">
+        <component :is="isDark ? MoonOutline : SunnyOutline" aria-hidden="true" />
+        <span>{{ isDark ? '暗色' : '亮色' }}</span>
+      </button>
 <!--       收藏-->
-       <n-dropdown trigger="hover" :options="options" @select="handleSelect" >
-        <n-button @mouseenter="onHover" class="Collect" :style="{ color: 'var(--collect-text)' }">收藏（点击=Copy）⭐</n-button>
-      </n-dropdown>
+       <FavoritesMenu />
 
     </n-space>
 
@@ -117,14 +106,15 @@
 
 <script setup>
 import { ref } from 'vue'
-import { NSpace, NSwitch, NModal, NButton } from 'naive-ui'
-import {  getHistory } from '@/util/userHistory.js'
+import { NSpace, NModal, NButton } from 'naive-ui'
+import FavoritesMenu from './FavoritesMenu.vue'
+import { CafeOutline, SunnyOutline, MoonOutline } from '@vicons/ionicons5'
+import '../styles/header-actions.css'
 
 
-console.log(getHistory())
+
 
 const isDark = ref(false)
-const active = ref(false)
 const showPaymentModal = ref(false)
 
 // 切换主题
@@ -170,52 +160,10 @@ function ChangeTheme() {
     document.documentElement.style.setProperty('--collect-text', '#fffffe')
   }
   isDark.value = !isDark.value
+  document.documentElement.dataset.theme = isDark.value ? 'dark' : 'light'
 
 }
 
-const options = ref([])
-
-// 兼容性复制到剪贴板
-function copyToClipboard(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text)
-  } else {
-    return new Promise((resolve, reject) => {
-      const textArea = document.createElement('textarea')
-      textArea.value = text
-      textArea.style.position = 'fixed'
-      textArea.style.left = '-9999px'
-      textArea.style.top = '0'
-      document.body.appendChild(textArea)
-      textArea.focus()
-      textArea.select()
-      try {
-        const successful = document.execCommand('copy')
-        document.body.removeChild(textArea)
-        successful ? resolve() : reject()
-      } catch (err) {
-        document.body.removeChild(textArea)
-        reject(err)
-      }
-    })
-  }
-}
-
-function handleSelect(key) {
-  copyToClipboard(key).catch(err => console.error('复制失败:', err))
-}
-
-function UpdateFavoriteRecord() {
-  const history = getHistory()
-  options.value = history.map(item => ({
-    label: item,
-    key: item
-  }))
-}
-
-function onHover() {
-  UpdateFavoriteRecord()
-}
 </script>
 
 
@@ -229,36 +177,11 @@ function onHover() {
   --collect-text: #272343;
 }
 
-.n-dropdown-menu {
-  background: linear-gradient(135deg, var(--dropdown-bg) 0%, var(--dropdown-bg2) 100%) !important;
-  border: 1px solid #ff8e3c !important;
-  border-radius: 12px !important;
-  box-shadow: 0 0 18px rgba(217, 55, 110, 0.45), 0 8px 24px rgba(0, 0, 0, 0.2) !important;
-  overflow: hidden !important;
-  padding: 6px !important;
-  min-width: 160px !important;
-}
-
-.n-dropdown-option-body {
-  color: var(--dropdown-text) !important;
-  font-size: 13px !important;
-  border-radius: 8px !important;
-}
-
-.n-dropdown-option-body:hover,
-.n-dropdown-option--pending .n-dropdown-option-body {
-  background: linear-gradient(90deg, rgba(255,142,60,0.25), rgba(217,55,110,0.25)) !important;
-  color: #ff8e3c !important;
-}
-
-.n-dropdown-divider {
-  background-color: rgba(255, 142, 60, 0.3) !important;
-}
 </style>
 
 <style scoped>
 .HeadInfo{
-  gap: 8px 28px !important;
+  gap: 8px 10px !important;
   margin-top: 1%;
   margin-left: 1%;
   justify-content: space-between;
@@ -274,20 +197,6 @@ function onHover() {
 :deep(.n-button:hover) {
   background: transparent !important;
   color: inherit !important;
-}
-
-.Collect{
-  border: 2px solid #ff8e3c !important;
-  border-radius: 30px !important;
-  background: transparent !important;
-  box-shadow: 0 0 10px #d9376e !important;
-}
-
-.Collect:hover {
-  background: transparent !important;
-  color: inherit !important;
-  border-color: #ff8e3c !important;
-  box-shadow: 0 0 10px #d9376e !important;
 }
 
 /* 弹窗样式美化 */

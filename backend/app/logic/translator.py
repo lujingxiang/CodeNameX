@@ -1,17 +1,31 @@
 import requests
 import os
 
-# 禁用系统代理
-os.environ["http_proxy"] = ""
-os.environ["https_proxy"] = ""
-os.environ["HTTP_PROXY"] = ""
-os.environ["HTTPS_PROXY"] = ""
+TRANSLATE_URL = os.environ.get(
+    "LIBRETRANSLATE_URL", "https://translate.disroot.org/translate"
+)
 
-def translate_mymemory(query):
-    url = "https://api.mymemory.translated.net/get"
-    params = {"q": query, "langpair": "zh|en"}
-    response = requests.get(url, params=params,proxies={"http": None, "https": None})
-    return response.json()["responseData"]["translatedText"]
+class TranslationError(Exception):
+    pass
+
+
+def translate_text(query):
+    """使用 LibreTranslate 将中文翻译为英文，无需额外依赖。"""
+    try:
+        response = requests.post(
+            TRANSLATE_URL,
+            json={"q": query, "source": "zh", "target": "en", "format": "text"},
+            timeout=(5, 20),
+        )
+        response.raise_for_status()
+        data = response.json()
+    except (requests.RequestException, ValueError) as exc:
+        raise TranslationError("翻译服务暂时不可用，请稍后重试") from exc
+
+    translated = data.get("translatedText") if isinstance(data, dict) else None
+    if not isinstance(translated, str) or not translated.strip() or data.get("error"):
+        raise TranslationError("翻译服务未返回有效结果，请稍后重试")
+    return translated.strip()
 
 def format_variable_names(phrase):
     words = phrase.strip().lower().split()
@@ -31,6 +45,3 @@ def format_variable_names(phrase):
         "HungarianNotation": HungarianNotation,
         "Train-Case": Train_Case
     }
-
-# if __name__ == "__main__":
-#     print(translate_mymemory("定位系统"))
